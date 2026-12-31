@@ -1,49 +1,160 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111827" />
-    <title>New Year Twin</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main class="shell">
-      <nav aria-label="Primary navigation">
-        <a class="brand" href="#" aria-label="New Year Twin home">
-          <span class="brand-mark">NY</span>
-          <span>New Year Twin</span>
-        </a>
-        <a class="nav-link" href="#about">About</a>
-      </nav>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year, Twin</title>
+<meta name="claude:search" content="An animated New Year greeting card. Open an envelope, read a letter, then tap Surprise for fireworks and a final message. Pink and gold night sky style.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 110%,#7a2a62,#2a1248 45%,#100a2a);color:#fff4ea;font:500 17px/1.7 Quicksand,sans-serif;overflow:hidden;text-align:center}
+#sky,#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;padding:28px;overflow:auto;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.scene.on{opacity:1;visibility:visible}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2;color:#ffd98a;text-shadow:0 0 18px #ff7ab8}
+h1{font-size:clamp(3rem,14vw,7rem)}
+h2{font-size:clamp(2.4rem,9vw,4.5rem)}
+.on h1{animation:pop 1.6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+button{font:700 1.05rem Quicksand,sans-serif;border:0;border-radius:40px;padding:13px 34px;background:linear-gradient(90deg,#ff7ab8,#ffd98a);color:#2a1248;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#env{position:relative;width:min(300px,80vw);height:200px;padding:0;border-radius:8px;background:#f7b7cf;perspective:800px}
+.on #env{animation:pop 1s .2s cubic-bezier(.2,1.5,.4,1) both,float 3s 1.3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.flap{position:absolute;left:0;top:0;width:100%;height:58%;background:#ee8fb4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+.fold{position:absolute;inset:0;background:#fbcadb;clip-path:polygon(0 25%,50% 70%,100% 25%,100% 100%,0 100%);z-index:2;border-radius:0 0 8px 8px}
+.paper{position:absolute;left:8%;top:10%;width:84%;height:80%;background:#fff8ee;border-radius:6px;transition:transform .8s .6s;z-index:1}
+.seal{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:2.4rem;z-index:4;transition:opacity .3s}
+.tag{position:absolute;bottom:14px;left:0;width:100%;z-index:4;font:400 2rem 'Great Vibes',cursive;color:#6b1d50}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .paper{transform:translateY(-55%)}
+#env.open .seal{opacity:0}
+.letter{background:#fff8ee;color:#3b1740;border-radius:14px;padding:28px 24px;max-width:460px;box-shadow:0 0 40px #ff7ab855}
+.letter h2{color:#a8286b;text-shadow:none}
+.letter p{margin-top:10px}
+#black{background:#000}
+#show{background:radial-gradient(circle at 82% 14%,#fff6d5 0 26px,#fff6d533 30px,transparent 75px),linear-gradient(#050b24,#132457 60%,#3b2a6b)}
+#show::before{content:'';position:fixed;inset:0;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#fff,transparent),radial-gradient(1px 1px at 150px 60px,#cdf,transparent);background-size:190px 170px;opacity:.7}
+#show::after{content:'';position:fixed;left:0;bottom:0;width:100%;height:16%;background:#060818;clip-path:polygon(0 100%,0 50%,8% 50%,8% 20%,15% 20%,15% 60%,24% 60%,24% 35%,31% 35%,31% 70%,42% 70%,42% 10%,49% 10%,49% 55%,60% 55%,60% 30%,68% 30%,68% 65%,77% 65%,77% 15%,85% 15%,85% 50%,93% 50%,93% 38%,100% 38%,100% 100%)}
+#msg,#answer{white-space:pre-line}
+@media(orientation:portrait){#show{inset:auto;top:0;left:100%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform-origin:0 0;transform:rotate(90deg)}}
+#show{z-index:2}
+#fw{z-index:1}
+#show>*:not(canvas){position:relative;z-index:2}
+.phone{font-size:4rem;animation:turn 2s ease-in-out infinite}
+@keyframes turn{50%,80%{transform:rotate(-90deg)}}
+.late{opacity:0;transition:opacity 1.5s,visibility 1.5s;visibility:hidden}
+.late.on{opacity:1;visibility:visible}
+@media(max-height:500px){.scene{gap:8px;padding:12px}h1,h2{font-size:2.6rem}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
 
-      <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow">Something new is coming</p>
-        <h1 id="hero-title">Make this year <em>yours.</em></h1>
-        <p class="intro">
-          A fresh start, a clear direction, and a space to turn ambitious ideas
-          into meaningful progress.
-        </p>
-        <a class="button" href="#about">Explore the possibilities <span aria-hidden="true">→</span></a>
-      </section>
+<section class="scene on" id="intro"><h1>Happy New Year,<br>Twin</h1></section>
+<section class="scene" id="mail">
+  <h2>You've got a letter</h2>
+  <button id="env" aria-label="Open the letter">
+    <span class="paper"></span><span class="fold"></span><span class="flap"></span>
+    <span class="seal">💖</span><span class="tag">For you, Twin</span>
+  </button>
+  <p>Tap to open</p>
+</section>
+<section class="scene" id="note">
+  <div class="letter"><h2 id="hi"></h2><p id="msg"></p></div>
+  <button id="surprise">Surprise</button>
+</section>
+<section class="scene" id="black">
+  <div class="phone">📱</div>
+  <p>Rotate your phone for a better experience</p>
+  <button id="skip">Continue</button>
+</section>
+<section class="scene" id="show">
+  <canvas id="fw"></canvas>
+  <h2 class="late" id="wish"></h2>
+  <p class="late" id="last"></p>
+  <button class="late" id="again">My reply 💌</button>
+</section>
 
-      <section class="feature-grid" id="about" aria-label="Highlights">
-        <article>
-          <span class="number">01</span>
-          <h2>Start with purpose</h2>
-          <p>Define what matters and give every step a reason.</p>
-        </article>
-        <article>
-          <span class="number">02</span>
-          <h2>Build momentum</h2>
-          <p>Choose small, consistent actions that create lasting change.</p>
-        </article>
-        <article>
-          <span class="number">03</span>
-          <h2>Celebrate growth</h2>
-          <p>Notice progress, learn from the journey, and keep moving.</p>
-        </article>
-      </section>
-    </main>
-  </body>
+<section class="scene" id="reply">
+  <div class="letter"><h2>My reply</h2><p id="answer"></p></div>
+</section>
+<script>
+// ✏️ CHANGE YOUR WORDS HERE
+// Keep the quote marks around your text. In "letter" you can press Enter for a new line.
+const TEXT={
+  greeting:"Dear Potato,",
+  letter:`Happy new year my ungreatful little human keychain this year is end today and we are still together and next year too because you are really stuck with me because I love you so much and rather then saying you don't know I want to tell you I will make you feel that I really love you so much then anyone in this world I really want to be with you one day and take care of you because you are so special to me idc about others or anything else your mine and that's it I know you overthink about it that no one want you or you just hurt them or everyone just leave you that's what you deserve but sorry I am here I am not gone do that because you are worthy of all of it ik your heart is full of posion and and mind is full of doubt and maybe I will never able to cure them but I am not gone leave you just because I am not there it dosen't mean I will give up or leave just because of something or anything sorry but I don't have any self respect I will come to you over and over and over again no matter what let just me enter in your life I promise I will make it feel easy for you ik this is a new year wish present and I have say things like next year is easy on you bring you happiness but let be honest are things really gone that way we all know life is hard and we try to do everything by ourself and you never take help but do you know you have me no matter how hard this year or next year is gone on you but I will always become your home and make things easy for you and ik next year is maybe not easy also not gone hard but we have to notice good things and ik sometime you become distant and don't talk to me or also hurt me sometime but still I want to be with you maybe right now I am not able to make you feel that how much you are important to me or how much I love you but I try my best no matter what you are only thing that keep going on in my mind evey single day and that's you still have no hope that I will make things easy or I love you but just wait one day I will make you feel like you are the only person in this world that I want to take care of, the most important person in my life, the only person that I want to be with, the only person that I want to spend my life with and the only person that I want to love and never worry about all the doubts in you mind because one day I will make you believe and we will be together in the future Happy New Year Mina/Diana/Minamon/My pokmeon/Ungreatful marshmallow I will always love you.
+
+I hope this year gives you every good thing you've been waiting for.`,
+  wish:"Happy New Year, my Pokemon!",
+  last:"You are mine and I will never choose someone over you. 💞",
+  // your reply to her letter goes between the two ` marks
+  reply:`Ungreatful insaan😒,
+
+okay don't call me harsh or harry I appreciate it but harsh is my cousin name and id like it and harry is so common name that people use to hide harshit because in my name there's a shit lik wtf rather then just call me tobi or give me a new nick name beacuse I don't have one no one give me a nickname never before so just call me somthing else but thanks or mai tujhse bhot jada gussa hu is time like I am so happy ki tune emre liye itna kiya or likha jo bhi tere man tha tho mai bhi likhunga or is baar mai brutally honest hoke bolunga kuki kyaa yaat theek ahi mai manta hu thu busy hai tere pass time nahi hai ki meri bejhi hui reel dekhe or phele ek msg ka jabab de uhaa fir aapni dusri id khol ke msg dekhe kuki bhaa saf bola hai mene par mai dobara bol raha hu or is baar brutally honest hoke bolunga samjhi tere ko pata hai mai kon hu mai bo insaan hu jo aapne aas baas bhot logo ko nahi rakhta mai bhot hi ungreatful kisam ka insaan hu tere saath nahi hu iska matlab yee nahi ki mai hu nahi thu janti mere muskil se 3 se 4 log ahi jinse baat karta hu bo bhi hafte hai mai nahi hu us type ka insaan jo care dikhta ho mujhe ghanta fark nahi padta kisi janti hai kyu kuki mera risto se bharosha utha kuch hai hi nhai kisi se bhi nahi is cheej koi fark nahi padta mujhe ki koi mere sath kab tak tha aagar mai use aagar aapni life nikalna chu tho mere liye ek min ka kaam ahi bo mai nahi sochta do baar I don't give a fuck about anyone tune khaa meet many people bhen mujhe nahi milna mujhe nahi milna samjh mujhe koi yakin nahi ahi mujhe bhot ganda bala trust issues hia life ne just mujhe esa bana diya ahi kyaa par mujhe aab yakin nahi hota kisi pe risto pe dost pe mai hu esa but still try karta hu or thu khe rahi find someone better idc yaar mujhe koi fark nahi padta tujhe mujhe kese treat karna bo tere upar thu mujhe aapna attention yaa love dena chati hai yaa nahi yaa de paa rahi ahi yaa nahi mujhe koi fark nahi padta kuki aaj tak nahi mila aab leke bhi kyaa kar lunga par wait karunga or mar jaunga wait karte huye but mai kisi or ko nahi chune bala just because they treat me better thu thor ke rakh de mujhe itne baar kar par nahi mai nahi jaane bala never mai aapni jindagi intzar karte huye wait karte huye mar jaunga kuki tujhe jo krana hia bo tere upar hai par mujhe jo karna ahi bo mere upar hai mene kabhi tujhse kuch expect karke nahi kiya mene kiya kuki tujhe kush dekh ke mujhe accha lagta ahi haa mai manta hu thu mujhe reinsure nahi karti ahi aagar mai koi esa msg bhi karu jhaa mujhe reinsure chiaye hota ahi thu igonre kar deti yaa par iska matlab yee nahi ki mai koi better dundh lunga one day or tujhe chor dunga aagar mujhe yahi karna hota tho mai kab ka kar chuka hota but I really love you I have options but I still choose you and wait for you haa mai manta hu mere life logo ko chor dena bhot aasan hai mai nahi mujhe fark nahi padta kuki risto ki meri nazar koi bhi kimat nahi ahi par mai tere sath esa nahi hu kuki aagar koi thumare liye sach mai important hai tho thume use aalag treat karna hoga thum yee nahi bol sakte ki mai esa hi hu yaa mai sabko ese hi karta like tune naye dost banaye hai is saal mujhe pata thu naye logo se mili pat tujeh pata mene is saal koi dost nahi banaya balki khoye hai mai hafto hafto tak kisi se baat nahi karta sirf tujhe time deta hu bana leta fir kitna hi busy hu because you are really important to me mai aagar mai tujhe bhi bese hi treat karu jese sabko karta hu tho antar kyaa ahi yaar sach kahu tho mai nahi jane bala or naa hi logo se milne bala kuki nahi hai mere pass itna time like mai aapne dost ke sath gym jata hu coaching jata hu par fir bhi use kabhi baat karta jab tak bo start kare because idwt like I have such a good communication skill but still mujhe aakele rahena pasand hai mujhe sirf tera disturbance pasand hai thu khee rahi ahi life ko enjoy karna kese bhen jab thu nahi ahi tho like mai kyaa enjoy karu mujeh risto mai bhi intrest nahi ahi dosti sab kuch aagar koi ek rista hai tho bo thu mujhe kudh se nafrat hai kudh ko kush dkehta hu tho sochta hu mai iske layak hu bhi mujhe kush rahena nahi aata bas dikhana aata ahi or dusro ko kush karna aata hai mujeh aab kudh ke emotions feel nahi hote ahi mai majak nahi karunga mujhe yaad nahi ki mai aakri baar kab roya tha acche se kab roya tha yaa kab sach mai bhot jada kush huya tha yaa kab dara yaa fir kab gussa huya tha mujhe sach mai nahi pata par tujhe leke darta hu gussa hgoa kush hota hu lagta haa ki zinda hu or aagar tujhe esa lagta ki mai kisi or ko dundh lunga tho nahi bhen yaa tho thu hogi barna koi baat nahi bese bhi kuch kash jee nahi raha bas paglo ki tara bhaga jaa raha hu sirf ek cheej ke piche or mai money like really mai aapni puri life wait kar lunga mar bhi jaunga wait karte karte but not gone choose better samjhi thu chorde yaa kuch bhi ho I will wait my whole life like aagar yee padhne ke baad tujhe esa lagta hia ki mai obsessed or addicted hu tujhe tho haa hu or tere ko lagta ahi ki tujhe mujhe dur kardena chiaye mere bhale ke liye taki mai tujhe bhul jau tho bilkul nahi bhen mai pura time wait kare huye instagram user ko pin pe laga ke bita dunga or mai ek bekar zindagi tho nahi jine I will earn money and become so successful so even if you leave me or block because you think it's better for me so I come on tv or social media and said I am still waiting for you bo har baat mene tujhse boli ki mai tujhe spoil kar sakta hu tera dhayan rakh sakta hu mai us har line ko mean karta hu bhen mai manta hu tujhe yakin nahi ahi mujhpe mai manta hu ki thu mujhe acche se treat nahi karti but I am not gone change not gone leave or fine someone else becase it's not a trade for me and I am sorry aagar mai jad bol gaya hu tho but I really love and never think about choosing someone over you.`
+};
+const $=id=>document.getElementById(id);
+$('hi').textContent=TEXT.greeting;$('msg').textContent=TEXT.letter;
+$('wish').textContent=TEXT.wish;$('last').textContent=TEXT.last;
+const go=id=>document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id));
+setTimeout(()=>go('mail'),3500);
+$('env').onclick=()=>{$('env').classList.add('open');setTimeout(()=>go('note'),1900)};
+let started=false;
+const wide=matchMedia('(orientation: landscape)');
+async function full(){try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}}
+$('surprise').onclick=()=>{full();go('black');if(wide.matches)setTimeout(start,1800)};
+wide.addEventListener('change',()=>{if(wide.matches&&$('black').classList.contains('on'))start()});
+$('skip').onclick=start;
+$('answer').textContent=TEXT.reply;
+$('again').onclick=async()=>{
+  go('reply');
+  try{screen.orientation.unlock()}catch(e){}
+  try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}
+};
+
+function start(){
+  if(started)return;started=true;go('show');fireworks();
+  [['wish',4000],['last',7500],['again',9500]].forEach(([i,t])=>setTimeout(()=>$(i).classList.add('on'),t));
+}
+function size(c){c.width=c.clientWidth||innerWidth;c.height=c.clientHeight||innerHeight}
+const sky=$('sky'),s=sky.getContext('2d');
+const bits=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),v:.0004+Math.random()*.001,c:['✨','💗','⭐','·'][Math.random()*4|0]}));
+size(sky);
+(function drift(){
+  s.clearRect(0,0,sky.width,sky.height);s.fillStyle='#ffd98a';s.font='14px sans-serif';s.globalAlpha=.7;
+  bits.forEach(b=>{b.y-=b.v;if(b.y<0)b.y=1;s.fillText(b.c,b.x*sky.width,b.y*sky.height)});
+  requestAnimationFrame(drift);
+})();
+function fireworks(){
+  const c=$('fw'),x=c.getContext('2d');size(c);
+  let p=[],r=[],n=0;
+  function burst(X,Y,h){
+    for(let i=0;i<90;i++){const a=i/90*6.283,v=(i%3?4:2)+Math.random();p.push({x:X,y:Y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:80,h})}
+  }
+  (function frame(){
+    x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,c.width,c.height);
+    x.globalCompositeOperation='lighter';
+    // new rocket from the bottom (smaller number = more rockets)
+    if(n++%35===0){
+      const top=c.height*(.12+Math.random()*.35),g=.12;
+      r.push({x:c.width*(.15+Math.random()*.7),y:c.height,dy:-Math.sqrt(2*g*(c.height-top)),g,h:Math.random()*360});
+    }
+    r=r.filter(k=>{
+      k.y+=k.dy;k.dy+=k.g;
+      x.fillStyle='#ffe9b0';x.fillRect(k.x-2,k.y,4,12);
+      if(k.dy<-1)return true;
+      burst(k.x,k.y,k.h);return false;
+    });
+    p=p.filter(q=>--q.l>0);
+    p.forEach(q=>{q.x+=q.dx;q.y+=q.dy;q.dy+=.035;q.dx*=.98;x.fillStyle=`hsla(${q.h},100%,68%,${q.l/80})`;x.fillRect(q.x,q.y,3,3)});
+    requestAnimationFrame(frame);
+  })();
+}
+addEventListener('resize',()=>{size(sky);size($('fw'))});
+</script>
+</body>
 </html>
